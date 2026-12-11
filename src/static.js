@@ -20,14 +20,6 @@ function serveStatic(req, res, url) {
   try { rel = decodeURIComponent(url.pathname); } catch { return reply(res, 400, 'URL inválida'); }
   if (rel === '/') rel = '/index.html';
 
-  // Versão executável: a página vem embutida no próprio programa (ver build.js).
-  const embedded = globalThis.__SALA_FILES__;
-  if (embedded) {
-    const data = embedded[rel];
-    if (data === undefined) return reply(res, 404, 'não encontrado');
-    return send(res, rel, data);
-  }
-
   const file = path.normalize(path.join(PUBLIC, rel));
   if (!file.startsWith(PUBLIC + path.sep)) return reply(res, 403, 'proibido');
   fs.readFile(file, (err, data) => {

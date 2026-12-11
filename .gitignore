@@ -1,4 +1,5 @@
 dist/
+release/
 node_modules/
 .build-entry.js
 .DS_Store

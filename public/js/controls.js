@@ -49,7 +49,8 @@ export async function toggleScreen() {
   try {
     stream = await navigator.mediaDevices.getDisplayMedia(DISPLAY_OPTIONS);
   } catch (e) {
-    if (e.name !== 'NotAllowedError') alert('Não foi possível compartilhar a tela: ' + e.message);
+    // NotAllowed/Abort = a pessoa cancelou no seletor.
+    if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') alert('Não foi possível compartilhar a tela: ' + e.message);
     return;
   }
   S.screen = stream;

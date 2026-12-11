@@ -10,6 +10,7 @@
  *   controls.js      mutar, ensurdecer, compartilhar tela
  *   room.js          entrar/sair da sala
  *   ui.js            desenho da interface
+ *   picker.js        seletor de tela (só no app)
  */
 import { S } from './state.js';
 import { $ } from './utils.js';
@@ -17,6 +18,7 @@ import { join, leave } from './room.js';
 import { toggleMute, toggleDeafen, toggleScreen } from './controls.js';
 import { setPeerVolume } from './remote-media.js';
 import { showHostInfo } from './ui.js';
+import { initPicker } from './picker.js';
 
 function fillJoinForm() {
   const params = new URLSearchParams(location.search);
@@ -51,6 +53,7 @@ function bindEvents() {
 fillJoinForm();
 bindEvents();
 showHostInfo();
+initPicker();
 
 // Para depuração no console do navegador.
 window.salaDeVoz = S;

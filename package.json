@@ -1,10 +1,63 @@
 {
   "name": "sala-de-voz",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Voz e compartilhamento de tela P2P (WebRTC) entre amigos, sem nuvem.",
-  "main": "server.js",
+  "main": "electron/main.js",
   "scripts": {
-    "start": "node server.js --open"
+    "start": "electron .",
+    "web": "node server.js --open",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder --mac --win",
+    "icon": "electron build/render-icon.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "samuel-mendes-monteiro",
+  "build": {
+    "appId": "io.github.samuelmendesmonteiro.saladevoz",
+    "productName": "Sala de Voz",
+    "files": [
+      "electron/**",
+      "src/**",
+      "public/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "SalaDeVoz-Mac.${ext}",
+      "category": "public.app-category.social-networking",
+      "identity": "-",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "A Sala de Voz usa o microfone para o chat de voz."
+      },
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SalaDeVoz-Windows.${ext}",
+      "signAndEditExecutable": true
+    },
+    "icon": "build/icon.png"
+  }
 }
