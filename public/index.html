@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de Voz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tela de entrada -->
+  <section id="join-screen" class="join">
+    <form id="join-form" class="join-card" autocomplete="off">
+      <h1>Sala de Voz</h1>
+      <p class="sub">Voz e tela direto entre amigos. Sem nuvem.</p>
+
+      <label>Seu nome
+        <input id="name" required maxlength="32" placeholder="Ex.: Samuel">
+      </label>
+      <label>Nome da sala
+        <input id="room" required maxlength="40" value="geral">
+      </label>
+      <label>Endereço do anfitrião
+        <input id="server" placeholder="Deixe vazio se VOCÊ é o anfitrião">
+      </label>
+      <p class="hint">Ex.: <code>26.10.20.30:3000</code> (Radmin VPN) ou <code>192.168.0.10:3000</code> (mesmo Wi-Fi)</p>
+
+      <button class="primary" type="submit" id="join-btn">Entrar na sala</button>
+      <p id="join-error" class="error" hidden></p>
+
+      <div id="host-info" class="host-info" hidden></div>
+    </form>
+  </section>
+
+  <!-- Sala -->
+  <section id="app" hidden>
+    <aside class="sidebar">
+      <header class="room-header"><span class="hash">#</span><span id="room-name"></span></header>
+      <div class="section-title">Na sala — <span id="count">0</span></div>
+      <ul id="people"></ul>
+      <div id="status" class="status" hidden></div>
+
+      <footer class="user-panel">
+        <div class="me">
+          <div class="avatar" id="me-avatar"></div>
+          <div class="me-text">
+            <div id="me-name" class="me-name"></div>
+            <div class="tiny">Voz conectada</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="ctrl" id="btn-mic" title="Mutar / desmutar microfone (Ctrl+Shift+M)"></button>
+          <button class="ctrl" id="btn-deafen" title="Ensurdecer (não ouvir ninguém)"></button>
+          <button class="ctrl" id="btn-screen" title="Compartilhar tela"></button>
+          <button class="ctrl danger" id="btn-leave" title="Sair da sala"></button>
+        </div>
+      </footer>
+    </aside>
+
+    <main class="stage no-screens" id="stage">
+      <div id="screens" class="screens"></div>
+      <div id="cards" class="cards"></div>
+    </main>
+  </section>
+
+  <div id="audio-sink" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

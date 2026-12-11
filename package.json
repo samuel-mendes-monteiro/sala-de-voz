@@ -1,0 +1,10 @@
+{
+  "name": "sala-de-voz",
+  "version": "1.0.0",
+  "description": "Voz e compartilhamento de tela P2P (WebRTC) entre amigos, sem nuvem.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --open"
+  },
+  "license": "MIT"
+}

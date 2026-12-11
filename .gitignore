@@ -1,0 +1,5 @@
+dist/
+node_modules/
+.build-entry.js
+.DS_Store
+*.zip
