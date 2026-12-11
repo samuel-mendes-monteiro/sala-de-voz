@@ -186,14 +186,4 @@ Rode em outra porta e use essa porta no endereço (todos usam `:4000`, por exemp
 - Sem senha de sala: qualquer pessoa que alcance o PC do anfitrião (mesmo Wi-Fi/mesma rede Tailscale) e saiba o nome da sala pode entrar. Use nomes de sala diferentes do óbvio.
 
 ## Arquivos
-```
-sala-de-voz/
-├── server.js              servidor de sinalização (só Node.js, zero dependências)
-├── package.json
-├── Iniciar (Windows).bat  atalho para Windows
-├── Iniciar (Mac).command  atalho para Mac
-└── public/
-    ├── index.html         interface
-    ├── style.css          tema escuro
-    └── app.js             voz, tela e conexões WebRTC
-```
+Veja a seção **Estrutura** no [README.md](README.md).

@@ -25,9 +25,14 @@ const TARGETS = [
 
 // 1) Embute os arquivos de public/ em um ponto de entrada.
 const files = {};
-for (const name of fs.readdirSync(path.join(ROOT, 'public'))) {
-  files['/' + name] = fs.readFileSync(path.join(ROOT, 'public', name), 'utf8');
+function embed(dir, prefix) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) embed(full, `${prefix}${entry.name}/`);
+    else files[prefix + entry.name] = fs.readFileSync(full, 'utf8');
+  }
 }
+embed(path.join(ROOT, 'public'), '/');
 fs.writeFileSync(ENTRY, [
   '// Arquivo gerado por build.js — não editar.',
   `globalThis.__SALA_FILES__ = ${JSON.stringify(files)};`,

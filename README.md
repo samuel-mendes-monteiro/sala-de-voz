@@ -116,15 +116,41 @@ O resultado sai em `dist/`: `SalaDeVoz-Windows.exe` e `SalaDeVoz-Mac`.
           └─────────────────────────────────────┘
 ```
 
-- `server.js`: servidor HTTP do Node, sem dependências. Serve a página e repassa a sinalização WebRTC (ofertas, respostas e candidatos ICE) por Server-Sent Events.
-- `public/app.js`: malha WebRTC (cada pessoa conecta com cada outra) usando *perfect negotiation*, microfone, compartilhamento de tela e indicador de fala.
+### Estrutura
+
+```
+server.js            ponto de entrada do servidor (rotas e inicialização)
+src/
+  rooms.js           salas e sinalização (SSE + POST)
+  static.js          serve a página (ou a versão embutida no executável)
+  network.js         IPs da máquina (Radmin/Tailscale/ZeroTier/rede local)
+  http.js            CORS, respostas e log
+public/
+  index.html, style.css
+  js/
+    main.js          ponto de entrada do cliente (liga botões e eventos)
+    room.js          entrar e sair da sala
+    signaling.js     conversa com o servidor do anfitrião
+    peers.js         uma conexão WebRTC por pessoa (perfect negotiation)
+    remote-media.js  áudio e vídeo recebidos
+    controls.js      mutar, ensurdecer, compartilhar tela
+    meters.js        indicador de quem está falando
+    ui.js            desenho da interface
+    state.js         estado compartilhado
+    config.js        ajustes (STUN, tempos)
+    icons.js, utils.js
+build.js             gera os executáveis com Bun
+```
+
+- O servidor usa só o Node, sem dependências. Ele serve a página e repassa a sinalização WebRTC (ofertas, respostas e candidatos ICE) por Server-Sent Events.
+- O cliente usa módulos ES nativos do navegador, sem bundler.
 - Sem STUN/TURN por padrão: na mesma rede ou VPN, os endereços locais bastam.
 
 ## Limitações
 
 - Malha P2P: funciona bem com até cerca de **6 a 8 pessoas**. Quem compartilha a tela envia uma cópia para cada amigo, então o upload pesa.
 - Sem senha de sala: qualquer pessoa que alcance o PC do anfitrião pela rede ou VPN e saiba o nome da sala pode entrar.
-- Pela internet aberta, sem VPN, exige redirecionar portas e ativar STUN em `public/app.js`, e pode falhar em CGNAT.
+- Pela internet aberta, sem VPN, exige redirecionar portas e ativar STUN em `public/js/config.js`, e pode falhar em CGNAT.
 
 ## Licença
 
